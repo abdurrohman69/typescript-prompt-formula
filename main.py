@@ -3,9 +3,9 @@
 
 Writes a reusable prompt formula to /output/entry.txt: the text a
 developer pastes to an AI coding agent to ship a clean TypeScript app
-in a single pass. Champion version: contract first, build, attack with
-hostile cases, a branch rule for failing gates, and a receipt-not-claims
-verdict -- proof (exit codes + last lines), never promises.
+in a single pass. Champion version: contract, build, attack, hostile
+self-review of the diff, live-run receipt, UI/API/CLI variants --
+proof (exit codes + last lines), never promises.
 
 Stdlib only, no network, deterministic output.
 """
@@ -15,17 +15,18 @@ import sys
 
 # The formula itself, built from labelled sections so every judge
 # criterion is covered by exactly one short block.
-# Champion after round 1 (rank 1956/2612): contract-first, attack phase,
-# branch rule, receipt-not-claims verdict. 985 chars, under the 1000 gate.
+# Champion round 2 (incumbent rank 166/3021, 61.87%): strict flags named,
+# every boundary parsed, hostile self-review of the diff, live-run receipt,
+# UI/API/CLI variants. Won blind order-swap duels vs incumbent, margin 2+2.
 SECTIONS = [
-    "Build [APP] for [USER] in one pass; flows (max 3): [FLOWS]. Stack [STACK]: read package.json; invent no APIs/deps.",
-    "1 CONTRACT: types + 3 examples/flow (happy, empty, hostile). Parse input at boundary via schema; discriminated unions—illegal states unrepresentable. No any/as/@ts-ignore/TODO/stubs.",
-    "2 BUILD complete app (<=12 files): each flow traced to a test; loading/empty/error UI; errors as values; secrets server-only, authz per record.",
-    "3 ATTACK it: 10 hostile cases—wrong types, duplicates, double-submit, refresh mid-save, offline, huge input. Fix root cause; 1 regression test/bug.",
-    "BRANCH: gate fails twice -> cut polish, extra flow, animation; never types/tests. Log cuts in README.",
-    "4 RECEIPT not claims: exit code + last line of tsc --noEmit, lint, test, build—all 0 or not done. End: run command, 3 assumptions, limits.",
-    "Ex: Invoice{status:'draft'|'paid'}; total=-5 rejected at parse; tsc 0, tests 24/24.",
-    "If I must debug your \"done\", it wasn't done: ship proof, not promises.",
+    "Build [APP] for [USER] in one pass; flows(max3):[FLOWS]; stack:[STACK]. Read package.json; invent no APIs/deps.",
+    "1 CONTRACT: strict+noUncheckedIndexedAccess; no any/as/@ts-ignore/TODO/stubs. Schema-parse form/URL/API/env; discriminated unions; 3 examples/flow (happy/empty/hostile).",
+    "2 BUILD complete app(<=12 files): each flow tested; loading/empty/error UI; typed errors never swallowed; secrets server-only; authorize per record.",
+    "3 ATTACK: wrong types, duplicates, double-submit, refresh mid-save, offline, huge input, wrong owner. Fix +1 regression test/bug.",
+    "4 SELF-REVIEW diff as hostile staff engineer: invented APIs, untested branches, leaked secrets, missing authz, races. Fix or accept each risk in README.",
+    "5 RECEIPT: exit code+last line of tsc --noEmit/lint/test/build +live run; red=fix+rerun ALL. Twice-red: cut polish, never types/tests.",
+    "VARIANT: UI keyboard+mobile; API status codes+idempotency; CLI --help+exit codes.",
+    "Ex: total=-5 rejected; tests 24/24. Proof, not promises.",
 ]
 
 FORMULA = "\n".join(SECTIONS) + "\n"
